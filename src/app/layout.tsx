@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Roboto, Roboto_Slab } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -8,15 +8,21 @@ import CookieBanner from "@/components/ui/CookieBanner";
 import EventAnnouncementModal from "@/components/ui/EventAnnouncementModal";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700"],
-  subsets: ["latin"],
+// Fonts are self-hosted (variable weight, Latin subset) so builds never depend on
+// downloading from Google Fonts. Licences are in ./fonts.
+const roboto = localFont({
+  src: "./fonts/roboto-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
   variable: "--font-roboto",
 });
 
-const robotoSlab = Roboto_Slab({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
+const robotoSlab = localFont({
+  src: "./fonts/roboto-slab-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
   variable: "--font-roboto-slab",
 });
 

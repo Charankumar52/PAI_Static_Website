@@ -15,7 +15,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # NEXT_PUBLIC_* values are baked into the JS bundle at build time, so they must be
-# available here. Railway passes service variables as build args when declared with ARG.
+# available here. They are passed as build args by .github/workflows/build-and-push.yml.
 ARG NEXT_PUBLIC_GA_ID
 ARG NEXT_PUBLIC_ENABLE_INCIDENTS
 ENV NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID

@@ -25,6 +25,12 @@ jobs:
         with:
           context: .
           push: true
+          # NEXT_PUBLIC_* values are baked in at build time, so they are set here
+          # (not in Railway, which only runs the finished image). The GA ID is
+          # public; override it with a GitHub repository variable if it changes.
+          build-args: |
+            NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID || 'G-YXK5BKYT0P' }}
+            NEXT_PUBLIC_ENABLE_INCIDENTS=${{ vars.NEXT_PUBLIC_ENABLE_INCIDENTS }}
           tags: |
             charankumar52/pai-website:main
             charankumar52/pai-website:${{ github.sha }}
