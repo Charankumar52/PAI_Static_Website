@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail } from "lucide-react";
+import { INCIDENTS_ENABLED } from "@/lib/features";
 
 export default function Footer() {
   return (
@@ -45,7 +46,7 @@ export default function Footer() {
               By using this website, you confirm that you agree to our Terms of
               Use and have read our Privacy Policy.
             </p>
-            <div className="flex gap-4 text-sm">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
               <Link
                 href="/terms-of-use"
                 className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
@@ -58,6 +59,14 @@ export default function Footer() {
               >
                 Privacy Policy
               </Link>
+              {INCIDENTS_ENABLED && (
+                <Link
+                  href="/incidents"
+                  className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
+                >
+                  Report an Incident
+                </Link>
+              )}
             </div>
           </div>
 

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { GA_ID } from "@/lib/analytics";
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -32,7 +33,7 @@ export default function CookieBanner() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-sm text-white/80 text-center sm:text-left">
-              This site loads Facebook and X (Twitter) widgets which may set cookies from those platforms.
+              This site loads Facebook and X (Twitter) widgets{GA_ID ? " and uses Google Analytics to understand how visitors use the site" : ""}, which may set cookies.
               By continuing you agree to our{" "}
               <Link href="/privacy-policy" className="text-white underline underline-offset-2 hover:text-white/80 transition-colors">
                 Privacy Policy

@@ -85,6 +85,7 @@ export default function Membership() {
 
               <a
                 href="https://portal.paraglidingassociationofindia.org/login"
+                data-track="membership_portal_click"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-auto w-full text-center text-sm font-semibold text-white bg-pai-navy hover:bg-pai-navy-dark rounded-lg py-2.5 transition-colors"
@@ -170,6 +171,7 @@ export default function Membership() {
               <div className="mt-auto flex flex-col gap-2">
                 <a
                   href="https://drive.google.com/uc?export=download&id=1psXntdA2wk83ylE8FwJOgpOOqx-pS5ew"
+                  data-track="insurance_claim_form_download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full text-center text-sm font-semibold text-pai-navy border border-pai-navy rounded-lg py-2.5 transition-colors hover:bg-pai-navy/5 flex items-center justify-center gap-2"
@@ -178,6 +180,7 @@ export default function Membership() {
                 </a>
                 <a
                   href="https://portal.paraglidingassociationofindia.org/login"
+                  data-track="insurance_book_now"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full text-center text-sm font-semibold text-white bg-pai-navy hover:bg-pai-navy-dark rounded-lg py-2.5 transition-colors"
@@ -269,6 +272,7 @@ export default function Membership() {
 
               <a
                 href="https://portal.paraglidingassociationofindia.org/login"
+                data-track="membership_portal_click"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-auto w-full text-center text-sm font-semibold text-white bg-pai-navy hover:bg-pai-navy-dark rounded-lg py-2.5 transition-colors"

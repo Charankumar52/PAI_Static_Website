@@ -26,6 +26,7 @@ export default function Downloads() {
               <FadeUp key={doc.file} delay={i * 0.05}>
                 <a
                   href={doc.file}
+                  data-track="download_click"
                   {...(!isFolder && { download: true })}
                   target="_blank"
                   rel="noopener noreferrer"

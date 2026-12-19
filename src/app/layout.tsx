@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import CookieBanner from "@/components/ui/CookieBanner";
 import EventAnnouncementModal from "@/components/ui/EventAnnouncementModal";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
@@ -83,6 +84,7 @@ export default function RootLayout({
         <BackToTop />
         <CookieBanner />
         <EventAnnouncementModal />
+        <GoogleAnalytics />
       </body>
     </html>
   );

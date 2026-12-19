@@ -14,6 +14,13 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+# NEXT_PUBLIC_* values are baked into the JS bundle at build time, so they must be
+# available here. Railway passes service variables as build args when declared with ARG.
+ARG NEXT_PUBLIC_GA_ID
+ARG NEXT_PUBLIC_ENABLE_INCIDENTS
+ENV NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
+ENV NEXT_PUBLIC_ENABLE_INCIDENTS=$NEXT_PUBLIC_ENABLE_INCIDENTS
+
 RUN npm run build
 
 # Production image

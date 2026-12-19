@@ -3,18 +3,23 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import PortalModal from "@/components/ui/PortalModal";
+import { INCIDENTS_ENABLED } from "@/lib/features";
 
-const navLinks = [
+const allNavLinks = [
   { label: "Home",       href: "/",            sectionId: "" },
   { label: "Membership", href: "/#membership", sectionId: "membership" },
   { label: "Downloads",  href: "/#downloads",  sectionId: "downloads" },
   { label: "Team",       href: "/#team",       sectionId: "team" },
   { label: "Updates",    href: "/#social",     sectionId: "social" },
   { label: "About",      href: "/#about",      sectionId: "about" },
+  { label: "Safety",     href: "/incidents",   sectionId: "incidents" },
   { label: "Contact",    href: "/#contact",    sectionId: "contact" },
 ];
+
+const navLinks = allNavLinks.filter((l) => INCIDENTS_ENABLED || l.href !== "/incidents");
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -55,7 +60,13 @@ export default function Header() {
 
   const closeMobile = () => setMobileOpen(false);
 
-  const isActive = (sectionId: string) => activeSection === sectionId;
+  const pathname = usePathname();
+
+  // On the home page highlight the section in view; on other pages highlight the matching page link.
+  const isActive = (link: (typeof navLinks)[number]) =>
+    pathname === "/"
+      ? activeSection === link.sectionId
+      : !link.href.startsWith("/#") && link.href !== "/" && pathname.startsWith(link.href);
 
   return (
     <>
@@ -90,18 +101,19 @@ export default function Header() {
                 <a
                   key={link.label}
                   href={link.href}
+                  data-track="nav_click"
                   className={`px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pai-navy ${
                     !pastHero
-                      ? isActive(link.sectionId)
+                      ? isActive(link)
                         ? "text-white font-semibold bg-white/20"
                         : "text-white/90 hover:text-white hover:bg-white/15"
-                      : isActive(link.sectionId)
+                      : isActive(link)
                         ? "text-pai-navy font-semibold bg-pai-navy/8"
                         : "text-gray-700 hover:text-pai-navy hover:bg-gray-100"
                   }`}
                 >
                   {link.label}
-                  {isActive(link.sectionId) && (
+                  {isActive(link) && (
                     <span className={`block h-0.5 rounded-full mt-0.5 mx-auto w-4/5 ${!pastHero ? "bg-white" : "bg-pai-sky"}`} />
                   )}
                 </a>
@@ -141,9 +153,10 @@ export default function Header() {
               <a
                 key={link.label}
                 href={link.href}
+                data-track="nav_click"
                 onClick={closeMobile}
                 className={`px-3 py-3 text-base font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pai-navy ${
-                  isActive(link.sectionId)
+                  isActive(link)
                     ? "text-pai-navy font-semibold bg-pai-navy/5"
                     : "text-gray-700 hover:text-pai-navy hover:bg-gray-50"
                 }`}

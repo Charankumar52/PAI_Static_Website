@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-gray-500 mb-8">
-          <strong>Updated:</strong> 27 November 2025
+          <strong>Updated:</strong> 19 December 2026
         </p>
         <div className="w-16 h-1 bg-pai-sky rounded-full mb-10" />
 
@@ -99,14 +99,54 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-lg font-semibold text-pai-navy mb-3">Cookies</h2>
             <p className="mb-3">
-              This website uses only minimal, essential cookies required for basic site functionality
-              and security. These cookies do <strong>not</strong> collect personal data and are not
+              Apart from the analytics cookies described under Website Analytics below, this website
+              uses only minimal, essential cookies required for basic site functionality and security. These cookies do <strong>not</strong> collect personal data and are not
               used for marketing, advertising, or user profiling.
             </p>
             <p>
-              If analytics tools are added in the future (such as Google Analytics), they will be
-              configured with privacy-focused settings and will not collect personally identifiable
-              information. No advertising trackers such as Google Ads or Meta Pixels are used.
+              No advertising trackers such as Google Ads or Meta Pixels are used.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-pai-navy mb-3">Website Analytics</h2>
+            <p className="mb-3">
+              This website uses <strong>Google Analytics 4</strong>, a service provided by Google, to
+              understand how visitors use the site so that PAI can improve it and report overall
+              audience figures. Google Analytics uses cookies (such as <code>_ga</code>) to collect
+              anonymous, aggregated information, for example:
+            </p>
+            <ul className="list-disc list-inside space-y-1 mb-3 pl-2">
+              <li>Pages visited and time spent on the site</li>
+              <li>Buttons and links clicked</li>
+              <li>Device type, browser, and approximate location (country / city)</li>
+              <li>How visitors arrived at the site (for example, a search engine or social media)</li>
+            </ul>
+            <p className="mb-3">
+              PAI does <strong>not</strong> send names, email addresses, phone numbers, or other
+              personally identifiable information to Google Analytics. Google&apos;s advertising
+              features (Google Signals and ad personalisation) are <strong>disabled</strong>.
+            </p>
+            <p>
+              Information collected by Google Analytics is processed by Google in accordance with{" "}
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pai-sky hover:underline"
+              >
+                How Google uses information from sites that use its services
+              </a>
+              . You can opt out by blocking cookies in your browser or by installing the{" "}
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pai-sky hover:underline"
+              >
+                Google Analytics Opt-out Browser Add-on
+              </a>
+              .
             </p>
           </section>
 
@@ -162,7 +202,7 @@ export default function PrivacyPolicyPage() {
               Data Sharing and Third Parties
             </h2>
             <p className="mb-3">
-              PAI does <strong>not</strong> share personal data with any third parties.
+              PAI does <strong>not</strong> sell or share personal data with any third parties. Anonymous usage statistics are processed by Google Analytics as described in the Website Analytics section above.
             </p>
             <p>
               This website is hosted on a{" "}
@@ -221,7 +261,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-lg font-semibold text-pai-navy mb-3">Future Updates</h2>
             <p>
               PAI may modify this Privacy Policy if the website evolves to include new features such
-              as forms, analytics, or interactive services. Any changes will be reflected on this
+              as forms or interactive services. Any changes will be reflected on this
               page.
             </p>
           </section>
